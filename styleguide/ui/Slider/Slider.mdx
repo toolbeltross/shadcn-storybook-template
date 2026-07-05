@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Slider.stories'
+
+<Meta of={Stories} />
+
+# Slider
+
+An input where the user selects a value from within a given range. Canonical shadcn/ui `Slider` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — let users pick a numeric value or range along a continuum (volume, price, opacity).
+**When not to use** — for precise numeric entry (use a number input); for discrete unordered choices (use Select / Radio).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Range} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Slider pattern (via Radix): each thumb is a `slider` role with
+  `aria-valuemin` / `aria-valuemax` / `aria-valuenow`.
+- Keyboard: Tab to focus a thumb, Left/Right (or Up/Down) arrows to adjust, Home/End to jump to min/max.

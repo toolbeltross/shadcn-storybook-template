@@ -1,0 +1,33 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Calendar.stories'
+
+<Meta of={Stories} />
+
+# Calendar
+
+A date-field calendar built on `react-day-picker`. Canonical shadcn/ui `Calendar`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — single-date, multi-date, or range selection; pair with `Popover` for a
+date-picker field.
+**When not to use** — for free-text date entry (use an `Input` with masking); for time-only
+selection.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Range} />
+<Canvas of={Stories.WithDropdowns} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- `react-day-picker` implements an accessible grid: each day is a button reachable by arrow
+  keys; the selected/today states are conveyed via `aria-selected` and `data-*` attributes.
+- Month navigation buttons carry accessible labels; the dropdown caption variant exposes native
+  `<select>` controls for month/year.

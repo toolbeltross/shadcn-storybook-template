@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Textarea.stories'
+
+<Meta of={Stories} />
+
+# Textarea
+
+Multi-line text field. Canonical shadcn/ui `Textarea` with `field-sizing-content` auto-grow.
+
+**When to use** — comments, descriptions, notes, any multi-line free text.
+**When not to use** — single-line values (use `Input`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithLabel} />
+<Canvas of={Stories.Disabled} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Pair with a `Label` (`htmlFor` → `id`).
+- Auto-sizes to content via `field-sizing-content`; `min-h-16` floor keeps an empty field tappable.
+- Error styling mirrors `Input` via `aria-invalid`.

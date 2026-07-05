@@ -1,0 +1,58 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Colors from './Colors.stories'
+import * as Type from './Typography.stories'
+import * as RS from './RadiusShadow.stories'
+
+<Meta title="Foundations/Overview" />
+
+# Design Tokens — Foundations
+
+The token system is the foundation of this styleguide: the shadcn/ui **semantic token
+names**, with values from the stock shadcn **neutral** theme. Everything below renders
+**live** from `styleguide/styleguide.css` (the single token source for the whole
+styleguide) — toggle the **Theme** control (top toolbar) to see light vs dark.
+
+## Semantic colors
+
+shadcn naming (`background`, `foreground`, `primary`, `secondary`, `muted`, `accent`,
+`destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*`). Each value is read
+live from the CSS variable.
+
+<Canvas of={Colors.SemanticTokens} />
+
+## Typography
+
+<Canvas of={Type.TypeScale} />
+
+## Radius & Shadow
+
+<Canvas of={RS.Radius} />
+<Canvas of={RS.Shadow} />
+
+## Token architecture
+
+`styleguide.css` follows the Tailwind v4 + shadcn pattern:
+
+```
+:root { --primary: oklch(…); … }          /* semantic tokens, light values   */
+.dark { --primary: oklch(…); … }          /* dark-mode overrides             */
+@theme inline { --color-primary: var(--primary); … }   /* Tailwind utilities */
+```
+
+A component must reference the **semantic name** (`bg-primary`,
+`text-muted-foreground`), never a raw color — so it inherits light/dark mode and any
+retheme automatically.
+
+## Where tokens live
+
+| Layer | Location |
+|---|---|
+| **Semantic tokens (authoritative)** | `styleguide/styleguide.css` — `:root` + `.dark` + `@theme inline` |
+| **Upstream values** | the shadcn registry neutral theme (`https://ui.shadcn.com/r/colors/neutral.json`) |
+| **Radius scale** | derived from `--radius` in `@theme inline` (`sm`/`md`/`lg`/`xl`) |
+| **Shadow scale & extra radii** | Tailwind v4 defaults (intentionally not overridden) |
+| **Fonts** | Geist / Geist Mono via `@fontsource-variable`, wired in `.storybook/preview.ts` |
+
+**To retheme:** override the CSS custom properties in `styleguide.css`, or import an
+override stylesheet after it in `.storybook/preview.ts`. These Foundations pages read the
+computed values at render time, so they will show your overrides immediately.

@@ -1,0 +1,32 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Menubar.stories'
+
+<Meta of={Stories} />
+
+# Menubar
+
+A horizontal application menu bar (File / Edit / View …) built on Radix Menubar. Canonical
+shadcn/ui `Menubar`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — desktop-style application chrome with multiple top-level menus, submenus,
+checkbox/radio items, and shortcuts.
+**When not to use** — for a single contextual menu (use `DropdownMenu`); for site navigation
+(use `NavigationMenu`).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Menubar pattern: Left/Right arrows move between top-level menus,
+  Up/Down within an open menu, Enter/Space to activate, Escape to close.
+- Checkbox and radio items expose `aria-checked`; the active state is reinforced by the check /
+  dot indicator, never color alone.

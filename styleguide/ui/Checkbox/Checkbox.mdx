@@ -1,0 +1,24 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Checkbox.stories'
+
+<Meta of={Stories} />
+
+# Checkbox
+
+Binary on/off control. Wraps `@radix-ui/react-checkbox`; checked state uses `--primary`.
+
+**When to use** — independent boolean choices, multi-select lists, "I agree" gates.
+**When not to use** — mutually exclusive options (use `RadioGroup`); an immediate on/off setting (use `Switch`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithLabel} />
+<Canvas of={Stories.Disabled} />
+
+## Accessibility
+
+- Radix exposes `role="checkbox"` with correct `aria-checked` (including the indeterminate state).
+- Fully keyboard operable (Space toggles); pair with a `Label` for a click target and a name.
+- Focus-visible ring uses `--ring`.

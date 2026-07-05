@@ -1,0 +1,22 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Tabs.stories'
+
+<Meta of={Stories} />
+
+# Tabs
+
+Switch between peer views in the same context. Composed from `@radix-ui/react-tabs`: `Tabs`,
+`TabsList`, `TabsTrigger`, `TabsContent`. Active trigger lifts onto `--background`.
+
+**When to use** — a few mutually exclusive panels of related content within one screen.
+**When not to use** — primary app navigation (use a nav/sidebar); sequential steps (use a wizard/stepper).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+
+## Accessibility
+
+- Radix wires `role="tablist"`/`tab`/`tabpanel` with `aria-selected` and arrow-key roving focus.
+- Each `TabsTrigger` `value` must match its `TabsContent` `value`.

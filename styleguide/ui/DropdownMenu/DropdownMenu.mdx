@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './DropdownMenu.stories'
+
+<Meta of={Stories} />
+
+# DropdownMenu
+
+A menu of actions or options triggered by a button. Canonical shadcn/ui `DropdownMenu` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — surface a list of actions or options from a trigger button (account menus, row actions).
+**When not to use** — for primary navigation (use a navigation bar); when options must stay visible (use a list or radio group).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Menu pattern (via Radix): the trigger toggles `aria-expanded`;
+  the content is a `menu` whose items are associated with their trigger.
+- Keyboard: Enter/Space or Arrow keys to open, Up/Down arrows to move between items, Esc to close.

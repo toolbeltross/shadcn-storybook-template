@@ -1,0 +1,23 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Label.stories'
+
+<Meta of={Stories} />
+
+# Label
+
+Accessible form label. Wraps `@radix-ui/react-label` — clicking the label focuses/activates its
+associated control, and it participates in the `peer-disabled` / `group-data-[disabled]` styling.
+
+**When to use** — every form control (`Input`, `Textarea`, `Select`, `Checkbox`, `Switch`) needs a label.
+**When not to use** — as generic body text; it is semantically a `<label>`.
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithCheckbox} />
+
+## Accessibility
+
+- Associate with a control via `htmlFor` → control `id`, or wrap the control as a child (see `WithCheckbox`).
+- Dims automatically when its peer control is disabled.

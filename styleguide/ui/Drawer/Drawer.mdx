@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Drawer.stories'
+
+<Meta of={Stories} />
+
+# Drawer
+
+Bottom-anchored, drag-to-dismiss drawer that slides up from the screen edge. Canonical shadcn/ui `Drawer` (vaul).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — touch-friendly overlays on small screens; quick actions, pickers, or details summoned from the bottom of the view.
+**When not to use** — for blocking, focused confirmation (use Dialog); for an edge panel on desktop (use Sheet); for inline disclosure (use Accordion).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Dialog pattern (via vaul): focus is trapped while open and
+  returned to the trigger on close; `DrawerTitle`/`DrawerDescription` wire the accessible name and description.
+- Keyboard: Tab cycles within the drawer, Escape closes; the drag handle can be dismissed by drag or swipe with a pointer.

@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Sonner.stories'
+
+<Meta of={Stories} />
+
+# Sonner (Toaster)
+
+An opinionated toast notifier built on [`sonner`](https://sonner.emilkowal.ski). Canonical
+shadcn/ui `Sonner`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. The canonical source reads the theme from `next-themes`; this styleguide is Vite,
+> so the `Toaster` derives light/dark from the `.dark` class on `<html>` (synced via a
+> `MutationObserver`). Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — transient, non-blocking status feedback (saved, scheduled, error) with an
+optional action (e.g. Undo).
+**When not to use** — for content that must be acknowledged (use `AlertDialog`); for persistent
+inline status (use `Alert`).
+
+## Setup
+
+Render `<Toaster />` once near the app root, then call the imported `toast(...)` (and
+`toast.success` / `toast.error` / `toast.warning`) from anywhere.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Variants} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- `sonner` renders toasts into an `aria-live` region so they are announced; toasts are
+  dismissible and pause on hover/focus.
+- Variant color (success/error/warning) is paired with text — color never carries the meaning
+  alone.

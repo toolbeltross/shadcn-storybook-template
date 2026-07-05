@@ -1,0 +1,39 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Form.stories'
+
+<Meta of={Stories} />
+
+# Form
+
+A `react-hook-form` integration layer. Canonical shadcn/ui `Form` — `FormField` wires a
+controller into context so `FormLabel`, `FormControl`, `FormDescription`, and `FormMessage`
+share field state and accessible IDs automatically.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — any validated form. Pair with `zod` + `@hookform/resolvers` for schema
+validation; the error message renders into `FormMessage` automatically.
+**When not to use** — for a single uncontrolled input with no validation (use `Input` + `Label`
+directly).
+
+## Anatomy
+
+`Form` (provider) → `FormField` (controller) → `FormItem` → `FormLabel` / `FormControl` /
+`FormDescription` / `FormMessage`.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.ValidationError} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- `FormControl` sets `aria-describedby` to the description + message IDs and `aria-invalid` when
+  the field has an error, so screen readers announce the error on focus.
+- `FormLabel`'s `htmlFor` is wired to the control's generated ID; clicking the label focuses the
+  field.

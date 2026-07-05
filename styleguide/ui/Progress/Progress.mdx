@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Progress.stories'
+
+<Meta of={Stories} />
+
+# Progress
+
+A horizontal bar that communicates completion of a task. Canonical shadcn/ui `Progress` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — show determinate progress of an operation (uploads, multi-step flows, loading).
+**When not to use** — for indeterminate waits with no known duration (use a Spinner); to indicate rating or value (use a meter).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Steps} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA progressbar pattern (via Radix): exposes `role="progressbar"`
+  with `aria-valuenow` / `aria-valuemin` / `aria-valuemax` reflecting the current value.
+- The indicator is purely visual; assistive technology reads the value from the ARIA attributes.

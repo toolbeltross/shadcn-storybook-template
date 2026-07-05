@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './DatePicker.stories'
+
+<Meta of={Stories} />
+
+# DatePicker
+
+A single-date picker — a **Popover** trigger button paired with a **Calendar**
+(react-day-picker). Composes two styleguide primitives (`ui/Popover` + `ui/Calendar`) into
+the canonical shadcn/ui DatePicker pattern.
+
+> **Composite note** — multi-primitive composition, themed by
+> the standard neutral tokens.
+
+## Purpose
+
+Capture a single calendar date. The trigger shows the formatted selection (or a
+placeholder); the popover reveals a month grid for picking.
+
+## When to use / when not
+
+- **Use** — collecting one date (start date, due date, birthday) where a visual month grid
+  helps the user orient.
+- **Don't use** — for date *ranges* (use a range-mode Calendar composite); for free-typed
+  dates where a masked `Input` is faster; when only month/year granularity is needed.
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Preselected} />
+<Canvas of={Stories.Controlled} />
+
+## Props
+
+<Controls />
+
+Optional controlled `date` + `onDateChange`, plus a `placeholder` string. Selecting a day
+closes the popover. Dates are formatted with `date-fns` (`PPP`).
+
+## Accessibility
+
+- The Calendar (react-day-picker) renders a `role="grid"` with day buttons; arrow keys move
+  between days, Enter/Space selects, and the selected day carries `aria-selected`.
+- `autoFocus` moves focus into the grid when the popover opens, so keyboard users land on the
+  calendar rather than behind it.
+- The trigger's text reflects the selection so the chosen date is announced without opening
+  the calendar.

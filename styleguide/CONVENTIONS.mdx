@@ -1,0 +1,82 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Conventions" />
+
+# Styleguide Conventions
+
+Authoring conventions for this styleguide. They apply to everything under `styleguide/**`.
+
+## Folder-per-component
+
+Each primitive lives in its own PascalCase folder under `styleguide/ui/`:
+
+```
+styleguide/ui/<Name>/
+  <Name>.tsx           # the component (vendored shadcn/ui, themed by tokens)
+  <Name>.stories.tsx   # CSF3 stories + variant matrix + play() if interactive
+  <Name>.mdx           # curated Docs page (<Meta of={Stories} />)
+  index.ts             # export * from './<Name>'
+```
+
+A top-level `styleguide/ui/index.ts` re-exports every primitive.
+
+## Library taxonomy
+
+| Folder | What |
+|---|---|
+| `styleguide/ui/` | **shadcn primitives** — the canonical library, unmodified except token theming |
+| `styleguide/_composites/` | multi-primitive **compositions** (Combobox, DatePicker, DataTable) built the canonical shadcn way |
+
+Usage status is tracked by **Storybook tag, not folder** — moving files would churn
+imports/barrels. Each story's `meta.tags` carries `'used'` or `'reference'`; the sidebar's
+**tag filter** toggles between them. In your own project, tag the primitives your product
+actually consumes `'used'` and leave the rest `'reference'` — the split is yours to define.
+
+## Naming
+
+- Story title: `Primitives/<Group>/<Name>` where Group ∈ {Inputs, Display, Navigation}.
+- Components & folders: **PascalCase**. Props: **camelCase**. The file name matches the component.
+- `cn` from `../../lib/utils`; colors via bare Tailwind token utilities (`bg-primary`, `text-foreground`, …) — never hardcoded.
+
+## Stories (CSF3)
+
+- `import type { Meta, StoryObj } from '@storybook/react'`.
+- A `Default` story plus meaningful variant stories; a **matrix** story (`AllVariants`) where a
+  component has multiple variants/states (see `Button`, `Badge`).
+- `argTypes` controls for tweakable props; `args` for defaults.
+
+## Docs (MDX)
+
+Every component has a `<Name>.mdx` bound with `<Meta of={Stories} />` containing: **Purpose**,
+**When to use / when not**, **Variants** (`<Canvas of={Stories.X} />`), **Props** (`<Controls />`),
+and **Accessibility** notes. There is no `tags: ['autodocs']` — the curated MDX *is* the Docs page.
+
+## Interaction tests
+
+Interaction tests are authored as **`play()` functions inside the story** (the Storybook-10
+idiomatic location), importing utilities from **`storybook/test`** (not the legacy
+`@storybook/test` package). They run in the **Interactions** panel on every story render.
+
+Interactive primitives (Button, Checkbox, Switch, Select, Dialog, Tabs, Tooltip) carry a `play()`.
+Portalled content (Select menu, Dialog, Tooltip) is queried with `screen`; assert disappearance with
+`waitFor` because components animate out (tw-animate-css). We do **not** add separate `*.test.tsx`
+files — the in-story `play()` is the single source of interaction truth.
+
+## Theming
+
+Tokens are defined **once** in `styleguide/styleguide.css` (`:root` + `.dark` +
+`@theme inline`) — values verbatim from the shadcn registry **neutral** theme. Light/dark is
+the `.dark` class toggled by the **Theme** toolbar (top-right). To retheme, override the CSS
+custom properties there or import an override stylesheet after it in `.storybook/preview.ts`.
+
+## Accessibility
+
+`@storybook/addon-a11y` runs axe on every story (see the **Accessibility** panel). Icon-only controls
+require an `aria-label`; status conveyed by color is always reinforced by text.
+
+## Addons (Storybook 10)
+
+**In use:** `@storybook/addon-docs`, `@storybook/addon-a11y`, `@chromatic-com/storybook`.
+**Not used:** `addon-essentials` / `addon-interactions` (deprecated, empty packages in SB10),
+`storybook-dark-mode` (unmaintained). `addon-themes` is deferred — the hand-rolled `.dark`
+toggle already covers light/dark.

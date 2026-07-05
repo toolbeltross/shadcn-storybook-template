@@ -1,0 +1,23 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Switch.stories'
+
+<Meta of={Stories} />
+
+# Switch
+
+Immediate on/off toggle. Wraps `@radix-ui/react-switch`; the "on" track uses `--primary`.
+
+**When to use** — settings that take effect immediately (notifications on/off, dark mode).
+**When not to use** — choices that only apply on form submit (use `Checkbox`); more than two states.
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithLabel} />
+<Canvas of={Stories.Disabled} />
+
+## Accessibility
+
+- Radix exposes `role="switch"` + `aria-checked`; Space/Enter toggle.
+- Pair with a `Label`; because it acts immediately, avoid pairing with a separate "Save" button.

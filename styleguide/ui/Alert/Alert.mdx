@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Alert.stories'
+
+<Meta of={Stories} />
+
+# Alert
+
+A callout for short, important messages that need the user's attention. Canonical shadcn/ui `Alert`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — surface a contextual, inline message (status, warning, error) within page content.
+**When not to use** — for transient toasts (use a toast/sonner); for blocking confirmations (use a Dialog).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Destructive} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- The root carries `role="alert"`, so assistive technologies announce its content when it appears.
+- Pair an `AlertTitle` with an `AlertDescription` for a clear, scannable message; keep the title concise.
+- Decorative leading icons are presentational — the message text carries the meaning, not color or icon alone.

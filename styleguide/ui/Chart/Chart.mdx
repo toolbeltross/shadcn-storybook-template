@@ -1,0 +1,34 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Chart.stories'
+
+<Meta of={Stories} />
+
+# Chart
+
+A themed wrapper around [Recharts](https://recharts.org). Canonical shadcn/ui `Chart` —
+`ChartContainer` supplies a `ResponsiveContainer` + a per-series color config, and
+`ChartTooltip` / `ChartLegend` render token-themed overlays.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Series colors are supplied from the `--chart-1…5` design tokens via the chart
+> config — never hardcoded hex. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — dashboards and reports (bar / line / area / pie). Pass a `ChartConfig` mapping
+each series key to a `label` + token `color` (`var(--chart-N)`).
+**When not to use** — for a single KPI number (use a `Card` stat); for tabular data (use `Table`).
+
+## Examples
+
+<Canvas of={Stories.Bars} />
+<Canvas of={Stories.Lines} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Pass `accessibilityLayer` to the underlying Recharts chart for keyboard navigation and an
+  accessible data series description.
+- Color alone never conveys meaning — the legend and tooltip pair each series color with its
+  text `label`.

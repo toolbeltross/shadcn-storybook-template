@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './RadioGroup.stories'
+
+<Meta of={Stories} />
+
+# RadioGroup
+
+A set of checkable buttons where no more than one can be checked at a time. Canonical shadcn/ui `RadioGroup` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — present a small set of mutually exclusive options the user picks one of.
+**When not to use** — for many options (use Select); for non-exclusive choices (use Checkbox).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Radio Group pattern (via Radix): the group exposes `role="radiogroup"`
+  and each item is a radio whose `aria-checked` reflects selection.
+- Keyboard: Tab to focus the group, Up/Down/Left/Right arrows to move and select between items.

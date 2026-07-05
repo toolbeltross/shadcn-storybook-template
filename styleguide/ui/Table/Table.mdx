@@ -1,0 +1,24 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Table.stories'
+
+<Meta of={Stories} />
+
+# Table
+
+Semantic data table primitives: `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`,
+`TableHead`, `TableCell`, `TableCaption`. Renders real `<table>` markup (not a div grid).
+
+**When to use** — tabular data with rows and columns and a header row.
+**When not to use** — layout (use grid/flex); a list of cards (use `Card`); heavy data grids that need
+sorting/virtualisation/selection — those are domain components, not this primitive.
+
+## Variants
+
+<Canvas of={Stories.Default} />
+
+## Accessibility
+
+- Uses native table semantics — header cells are `<th>` (`TableHead`), giving row/column association.
+- Provide a `TableCaption` describing the table's contents.
+- Horizontal overflow scrolls within a wrapper so the page layout doesn't break on narrow viewports.

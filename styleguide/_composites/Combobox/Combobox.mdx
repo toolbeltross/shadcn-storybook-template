@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Combobox.stories'
+
+<Meta of={Stories} />
+
+# Combobox
+
+An autocomplete single-select — a **Popover** trigger button paired with a searchable
+**Command** list. Composes two styleguide primitives (`ui/Popover` + `ui/Command`) into
+the canonical shadcn/ui Combobox pattern.
+
+> **Composite note** — multi-primitive composition, themed by
+> the standard neutral tokens.
+
+## Purpose
+
+Pick one value from a long list where free-text filtering is more usable than a plain
+`Select`. The trigger shows the current selection; typing filters the options.
+
+## When to use / when not
+
+- **Use** — selecting from a medium-to-large set (countries, trades, users) where search
+  speeds selection; when the selected label should remain visible on the trigger.
+- **Don't use** — for a handful of options with no need to search (use `Select`); for
+  multi-select (this composite is single-value); for free-form text entry (use `Input`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Preselected} />
+<Canvas of={Stories.Controlled} />
+
+## Props
+
+<Controls />
+
+`options: ComboboxOption[]` (`{ value, label }`), optional controlled `value` +
+`onValueChange`, plus `placeholder` / `searchPlaceholder` / `emptyText` strings. Re-selecting
+the active option clears the value.
+
+## Accessibility
+
+- The trigger carries `role="combobox"` and `aria-expanded`, toggled with the popover.
+- The Command list exposes each row as `role="option"`; cmdk manages active-descendant and
+  keyboard navigation (Up/Down to move, Enter to select, Esc to close).
+- Search filtering is announced through the listbox; the empty state renders visible text
+  rather than relying on the absence of rows.

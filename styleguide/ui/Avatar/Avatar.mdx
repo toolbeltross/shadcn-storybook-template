@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Avatar.stories'
+
+<Meta of={Stories} />
+
+# Avatar
+
+An image element with a fallback for representing a user. Canonical shadcn/ui `Avatar` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — represent a user or entity with a profile image, gracefully falling back to initials.
+**When not to use** — for decorative imagery (use a plain image); when no identity is being represented.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Fallback} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- The image carries `alt` text describing the user; when the image is missing or fails to load,
+  Radix renders the `AvatarFallback` (initials) so an identity is always conveyed.
+- Fallback rendering is delayed slightly to avoid a flash while the image loads.

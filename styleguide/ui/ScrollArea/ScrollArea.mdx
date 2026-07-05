@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './ScrollArea.stories'
+
+<Meta of={Stories} />
+
+# ScrollArea
+
+A scrollable region with a custom, cross-browser styled scrollbar. Canonical shadcn/ui `ScrollArea` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — contain overflowing content in a fixed-size region with a consistent scrollbar.
+**When not to use** — for full-page scroll (use the native viewport); when content always fits.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- The viewport is keyboard-scrollable and focusable; the custom scrollbar augments rather than
+  replaces native scroll behavior (via Radix).
+- Keyboard: Tab to focus the viewport, arrow keys / Page Up/Down to scroll.

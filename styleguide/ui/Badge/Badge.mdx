@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Badge.stories'
+
+<Meta of={Stories} />
+
+# Badge
+
+Small status / category pill. Canonical shadcn/ui `Badge` (4 variants).
+
+> **Baseline note** — the primary Component Workshop has a richer hand-rolled `Badge` with 6 semantic
+> tones (success/info/warning/etc.). This is the stock shadcn baseline for side-by-side comparison.
+
+**When to use** — compact status, counts, tags, or category markers inline with content.
+**When not to use** — for interactive filters (use a toggle/chip control); for long text.
+
+## Variants
+
+<Canvas of={Stories.AllVariants} />
+<Canvas of={Stories.WithIcon} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Renders a non-interactive `<span>` by default; pass `asChild` to wrap a link/button when interactive.
+- Status conveyed by color must be reinforced by the label text (don't rely on color alone).

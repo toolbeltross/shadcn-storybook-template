@@ -1,0 +1,25 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Select.stories'
+
+<Meta of={Stories} />
+
+# Select
+
+Single-choice dropdown. Composed from `@radix-ui/react-select` parts: `Select`, `SelectTrigger`,
+`SelectValue`, `SelectContent`, `SelectGroup`, `SelectLabel`, `SelectItem`. The menu renders in a
+portal themed by `--popover`.
+
+**When to use** — pick one value from a known, moderate-length set.
+**When not to use** — very long/searchable sets (use a `Combobox`); multi-select; a handful of
+always-visible options (use `RadioGroup`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+
+## Accessibility
+
+- Radix manages listbox semantics, type-ahead, and roving focus; full keyboard support (↑/↓, Home/End, Esc).
+- The trigger shows a placeholder until a value is chosen; give it an accessible name via a `Label`.
+- The content is portalled but focus is trapped and restored to the trigger on close.

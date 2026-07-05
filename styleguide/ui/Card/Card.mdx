@@ -1,0 +1,23 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Card.stories'
+
+<Meta of={Stories} />
+
+# Card
+
+Surface container with structured slots: `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`,
+`CardContent`, `CardFooter`. Backed by `--card` / `--card-foreground` and a token border.
+
+**When to use** — group a related set of content/actions into a bounded surface.
+**When not to use** — as a generic `<div>` wrapper with no header/footer structure; for full-page layout.
+
+## Variants
+
+<Canvas of={Stories.Default} />
+
+## Accessibility
+
+- The card is a presentational container — give meaningful headings (`CardTitle`) so screen-reader
+  users can navigate by structure.
+- `CardAction` sits in the header's top-right grid cell; ensure its control has an accessible name.

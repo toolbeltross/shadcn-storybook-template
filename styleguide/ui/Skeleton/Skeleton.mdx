@@ -1,0 +1,30 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Skeleton.stories'
+
+<Meta of={Stories} />
+
+# Skeleton
+
+A placeholder preview of content before it loads. Canonical shadcn/ui `Skeleton` (a plain `div`).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — indicate loading state by approximating the shape of incoming content.
+**When not to use** — for very short waits (use a spinner); when actual content is already available.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Card} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Purely decorative — the placeholder conveys no semantic content on its own. Pair the loading
+  region with an `aria-busy="true"` (or a visually-hidden "Loading…" message) on the container so
+  assistive tech announces the pending state.
+- Once content loads, remove the skeleton so it is not announced or focusable.

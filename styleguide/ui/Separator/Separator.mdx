@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Separator.stories'
+
+<Meta of={Stories} />
+
+# Separator
+
+A thin divider rule between content groups. Canonical shadcn/ui `Separator` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — visually divide related groups of content (list sections, toolbar items).
+**When not to use** — to create layout spacing (use margins/padding); to box content (use a Card).
+
+## Examples
+
+<Canvas of={Stories.Horizontal} />
+<Canvas of={Stories.Vertical} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Renders with `role="separator"` (via Radix); when `decorative` is true it is hidden from the
+  accessibility tree as a purely visual divider.
+- Orientation is conveyed via `aria-orientation` for non-decorative separators.

@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Collapsible.stories'
+
+<Meta of={Stories} />
+
+# Collapsible
+
+An interactive component that expands and collapses a single content region. Canonical shadcn/ui `Collapsible` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — show/hide a single section of supplementary content behind a trigger.
+**When not to use** — for multiple grouped disclosure sections (use Accordion); for primary navigation (use Tabs).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Disclosure pattern (via Radix): the trigger toggles `aria-expanded`
+  and is associated with the content region it controls.
+- Keyboard: Tab to focus the trigger, Enter/Space to toggle the content region.

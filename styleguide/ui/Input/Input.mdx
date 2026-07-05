@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Input.stories'
+
+<Meta of={Stories} />
+
+# Input
+
+Single-line text field. Canonical shadcn/ui `Input`, themed by `--input` / `--ring` / `--foreground`.
+
+**When to use** — short free-text or typed values (text, email, password, number).
+**When not to use** — multi-line text (use `Textarea`); choosing from a fixed set (use `Select`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithLabel} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Always pair with a `Label` (`htmlFor` → `id`) — see the `WithLabel` story.
+- Error state uses `aria-invalid`, which drives the destructive ring/border (no color-only signalling — pair with helper text in real forms).
+- Disabled removes pointer events and dims to 50% opacity.

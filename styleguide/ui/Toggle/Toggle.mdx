@@ -1,0 +1,30 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Toggle.stories'
+
+<Meta of={Stories} />
+
+# Toggle
+
+A two-state button that can be either on or off. Canonical shadcn/ui `Toggle` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — toggle a single binary option that takes effect immediately (bold, mute, pin).
+**When not to use** — for mutually exclusive choices (use a Toggle Group or Radio); for form
+on/off state that submits later (use a Switch or Checkbox).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithText} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Renders a button with `aria-pressed` reflecting the on/off state (via Radix); provide an
+  `aria-label` when the toggle has no visible text.
+- Keyboard: Tab to focus, Enter/Space to toggle the pressed state.

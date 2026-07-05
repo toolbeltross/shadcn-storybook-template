@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Overview" />
+
+# shadcn/ui Storybook Template
+
+A clone-and-run **Storybook 10** workshop for the canonical **shadcn/ui** component
+library — React 19 + Tailwind CSS v4, with the stock shadcn **neutral** tokens.
+
+> **What this is:** the full shadcn/ui primitive set (Radix + CVA + `cn()`), each with
+> CSF3 stories, a curated MDX docs page, and `play()` interaction tests — plus live
+> token galleries under **Foundations** and an a11y panel on every story.
+
+## What's here
+
+- The full set of shadcn/Tailwind **primitives** under `styleguide/ui/`, grouped
+  **Inputs / Display / Navigation** in the sidebar.
+- Three **composites** under `styleguide/_composites/` (Combobox, DatePicker,
+  DataTable) — multi-primitive compositions built the canonical shadcn way.
+- **Foundations** pages that render the design tokens live from the CSS custom
+  properties (colors, typography, radius & shadow).
+
+## How it's themed
+
+shadcn/ui components reference token-backed Tailwind utilities (`bg-primary`,
+`text-foreground`, `border-input`, `--radius`, …). Those tokens are defined **once** in
+`styleguide/styleguide.css` (`:root` + `.dark` + `@theme inline`) — values verbatim from
+the shadcn registry **neutral** theme. The **Theme** toolbar (top) toggles light / dark.
+
+**To retheme:** override the CSS custom properties in `styleguide.css` (or import an
+override stylesheet after it in `.storybook/preview.ts`). Components only ever reference
+the semantic token names, so a token-level override rethemes everything at once.
+
+| Want… | Look at |
+|---|---|
+| Token values in code | `styleguide/styleguide.css` |
+| Run this styleguide | `npm run storybook` |
+| Authoring conventions | the **Conventions** page in the sidebar |

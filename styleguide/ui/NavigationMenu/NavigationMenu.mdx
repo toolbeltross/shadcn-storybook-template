@@ -1,0 +1,32 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './NavigationMenu.stories'
+
+<Meta of={Stories} />
+
+# Navigation Menu
+
+A site / app navigation header with hover-revealed mega-menu panels, built on Radix
+NavigationMenu. Canonical shadcn/ui `NavigationMenu`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — primary product/site navigation where some entries expand into richer
+content panels.
+**When not to use** — for command actions (use `Menubar` / `DropdownMenu`); for in-page tab
+switching (use `Tabs`).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Radix manages roving focus and exposes the expanded panel via `aria-expanded`; the trigger
+  chevron rotates on open as a non-color affordance.
+- Use plain `NavigationMenuLink` (styled with `navigationMenuTriggerStyle()`) for direct links
+  that should not open a panel.

@@ -1,0 +1,33 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Carousel.stories'
+
+<Meta of={Stories} />
+
+# Carousel
+
+A swipeable / draggable slide container built on `embla-carousel-react`. Canonical shadcn/ui
+`Carousel`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — present a sequence of cards/media that need not all be visible at once
+(galleries, featured items).
+**When not to use** — for critical content that must always be visible; for primary navigation.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.MultipleItems} />
+<Canvas of={Stories.Vertical} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- The root carries `role="region"` + `aria-roledescription="carousel"`; each item is a
+  `role="group"` slide.
+- Left/Right arrow keys scroll the carousel (handled on the region); the Previous/Next buttons
+  carry `sr-only` labels and disable at the ends.

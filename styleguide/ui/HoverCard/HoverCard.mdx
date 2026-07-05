@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './HoverCard.stories'
+
+<Meta of={Stories} />
+
+# HoverCard
+
+Floating card of rich content shown on pointer hover/focus of a trigger. Canonical shadcn/ui `HoverCard` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — preview supplementary detail on hover (profile cards, link previews).
+**When not to use** — for content that must work without a pointer (use Popover with a click trigger); on touch-primary surfaces.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Content is revealed on hover and on keyboard focus of the trigger (via Radix), so the
+  card is reachable without a pointer.
+- Keyboard: Tab to focus the trigger to open the card; Escape to dismiss.

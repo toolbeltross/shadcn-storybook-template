@@ -1,0 +1,24 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Dialog.stories'
+
+<Meta of={Stories} />
+
+# Dialog
+
+Modal overlay. Composed from `@radix-ui/react-dialog`: `Dialog`, `DialogTrigger`, `DialogContent`
+(with `DialogHeader` / `DialogTitle` / `DialogDescription` / `DialogFooter` / `DialogClose`).
+
+**When to use** — a focused, interruptive task or confirmation that must be acknowledged.
+**When not to use** — non-blocking side content (use a `Sheet`/`Popover`); transient feedback (use a toast).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+
+## Accessibility
+
+- Radix provides `role="dialog"` + `aria-modal`, focus trapping, Esc-to-close, scroll-lock, and
+  focus restoration to the trigger.
+- `DialogTitle` is required for an accessible name; `DialogDescription` supplies `aria-describedby`.
+- The close "X" carries an `sr-only` "Close" label.

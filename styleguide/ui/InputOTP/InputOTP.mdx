@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './InputOTP.stories'
+
+<Meta of={Stories} />
+
+# InputOTP
+
+One-time-passcode entry with one character slot per digit. Canonical shadcn/ui `InputOTP` (built on `input-otp`).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — fixed-length verification or confirmation codes (2FA, email/SMS OTP, PIN entry) where each character gets its own slot.
+**When not to use** — for free-form or variable-length text (use Input); for masked secrets like passwords (use Input with `type="password"`).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- A single underlying text input drives all slots, so the field is announced as one control;
+  the slots are a visual presentation of the entered characters.
+- Keyboard: type to fill slots left-to-right, Backspace to delete, Left/Right arrows to move the caret;
+  paste fills the whole code at once. Browser one-time-code autofill is supported.

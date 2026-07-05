@@ -1,0 +1,24 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Tooltip.stories'
+
+<Meta of={Stories} />
+
+# Tooltip
+
+Brief on-hover / on-focus hint. Composed from `@radix-ui/react-tooltip`: `Tooltip`, `TooltipTrigger`,
+`TooltipContent` (+ a built-in `TooltipProvider`). The bubble uses `--primary` with an arrow.
+
+**When to use** — a short, supplementary label for an icon button or truncated text.
+**When not to use** — essential information (tooltips are hidden until hover/focus and unavailable on
+touch); rich/interactive content (use a `Popover` or `HoverCard`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+
+## Accessibility
+
+- Radix shows the tooltip on hover **and** keyboard focus, and wires `aria-describedby` to the trigger.
+- Keep content to a few words; never put interactive elements inside a tooltip.
+- Because tooltips don't appear on touch, never hide critical info behind one.

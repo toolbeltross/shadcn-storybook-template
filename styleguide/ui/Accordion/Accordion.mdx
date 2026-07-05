@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Accordion.stories'
+
+<Meta of={Stories} />
+
+# Accordion
+
+Vertically stacked, collapsible disclosure sections. Canonical shadcn/ui `Accordion` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — progressively disclose grouped content (FAQs, settings sections).
+**When not to use** — for primary navigation (use Tabs); when all content must stay visible.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Multiple} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Accordion pattern (via Radix): each trigger is a header button
+  that toggles `aria-expanded`; the content region is associated with its trigger.
+- Keyboard: Tab to focus triggers, Enter/Space to toggle, Up/Down arrows to move between triggers.

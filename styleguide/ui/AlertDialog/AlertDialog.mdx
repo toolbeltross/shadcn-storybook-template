@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './AlertDialog.stories'
+
+<Meta of={Stories} />
+
+# AlertDialog
+
+A modal dialog that interrupts the user with important content and expects a response. Canonical shadcn/ui `AlertDialog` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — confirm a destructive or irreversible action (delete, discard, sign out).
+**When not to use** — for non-blocking content (use Dialog); for transient feedback (use Toast).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Alert Dialog pattern (via Radix): focus is trapped within the
+  dialog, the trigger is restored on close, and the content is labelled by its title.
+- Keyboard: Tab/Shift+Tab cycle within the dialog, Enter/Space activate buttons, Escape closes.

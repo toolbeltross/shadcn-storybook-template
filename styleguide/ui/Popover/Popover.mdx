@@ -1,0 +1,29 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Popover.stories'
+
+<Meta of={Stories} />
+
+# Popover
+
+Floating content panel anchored to a trigger. Canonical shadcn/ui `Popover` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — show secondary content or controls on demand, anchored to a trigger
+(form snippets, quick settings, info panels).
+**When not to use** — for primary content that must stay visible; for simple text hints (use Tooltip).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA dialog pattern for non-modal popovers (via Radix): the trigger
+  controls `aria-expanded`; the content region is associated with its trigger.
+- Keyboard: Enter/Space on the trigger to open, Esc to close, focus moves into the content on open.

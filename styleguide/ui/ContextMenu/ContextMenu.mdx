@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './ContextMenu.stories'
+
+<Meta of={Stories} />
+
+# ContextMenu
+
+Right-click-triggered menu of contextual actions. Canonical shadcn/ui `ContextMenu` (Radix).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — surface contextual actions on right-click of an element or region.
+**When not to use** — for a button-triggered menu (use DropdownMenu); for primary navigation (use Tabs).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Menu pattern (via Radix): the trigger opens the menu on context-menu
+  (right-click) and the menu is a roving-tabindex list of menu items.
+- Keyboard: once open, Up/Down arrows move between items, Enter/Space activates, Esc closes.

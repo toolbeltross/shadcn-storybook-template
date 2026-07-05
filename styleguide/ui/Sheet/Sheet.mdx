@@ -1,0 +1,28 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Sheet.stories'
+
+<Meta of={Stories} />
+
+# Sheet
+
+Slide-in overlay panel anchored to a screen edge. Canonical shadcn/ui `Sheet` (Radix Dialog).
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Reference baseline for side-by-side comparison with the Component Workshop.
+
+**When to use** — secondary content, forms, or settings that overlay the current view (filters, details, quick edit).
+**When not to use** — for blocking, focused confirmation (use Dialog); for inline disclosure (use Accordion).
+
+## Examples
+
+<Canvas of={Stories.Default} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Implements the WAI-ARIA Dialog pattern (via Radix): focus is trapped while open, returned to
+  the trigger on close; `aria-labelledby`/`aria-describedby` wire the title and description.
+- Keyboard: Tab cycles within the panel, Escape closes, the trigger toggles open state.

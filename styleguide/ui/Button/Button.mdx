@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Button.stories'
+
+<Meta of={Stories} />
+
+# Button
+
+The primary action trigger. Canonical shadcn/ui `Button` (Radix `Slot` + CVA), themed by the
+semantic tokens — `default` uses `--primary`, `secondary` uses `--secondary`, `destructive`
+uses `--destructive` (all defined in `styleguide/styleguide.css`).
+
+**When to use** — any clickable action: submit, confirm, navigate, open a dialog.
+**When not to use** — for navigation that is semantically a link to another page, prefer the
+`link` variant or a real anchor; for icon-only affordances set `size="icon"` and pass an `aria-label`.
+
+## Variants
+
+<Canvas of={Stories.AllVariants} />
+
+### Solid / Secondary / Destructive
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Secondary} />
+<Canvas of={Stories.Destructive} />
+
+### With icon / icon-only
+
+<Canvas of={Stories.WithIcon} />
+<Canvas of={Stories.IconOnly} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- Renders a native `<button>` (keyboard- and screen-reader-accessible by default).
+- Icon-only buttons **must** carry an `aria-label` — see the `IconOnly` story.
+- Focus-visible ring uses `--ring`; disabled sets `disabled` + `aria-disabled` and removes pointer events.

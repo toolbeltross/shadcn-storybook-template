@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './DataTable.stories'
+
+<Meta of={Stories} />
+
+# DataTable
+
+A generic, sortable, paginated table driven by **@tanstack/react-table** (v8) and rendered
+through the styleguide **Table** primitive. Composes `ui/Table` + `ui/Button` into the
+canonical shadcn/ui DataTable pattern.
+
+> **Composite note** — multi-primitive composition, themed by
+> the standard neutral tokens.
+
+## Purpose
+
+Display tabular data with column sorting and client-side pagination from a typed
+`columns` + `data` pair, without re-implementing row models per screen.
+
+## When to use / when not
+
+- **Use** — list/management screens (crew rosters, jobs, invoices) where users sort and page
+  through rows; anywhere a typed column definition is preferable to hand-built markup.
+- **Don't use** — for small static tables with no interaction (use the `Table` primitive
+  directly); for server-driven pagination/sorting (extend this composite to lift the
+  pagination/sorting state up and feed `manualPagination` / `manualSorting`).
+
+## Variants
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.SinglePage} />
+<Canvas of={Stories.Empty} />
+
+## Props
+
+<Controls />
+
+`columns: ColumnDef<TData, TValue>[]` and `data: TData[]` (TanStack types), plus an optional
+`pageSize` (default 10). Use the exported `SortableHeader` inside a column's `header` to make
+it sortable. The empty state renders a centered "No results." row spanning all columns.
+
+## Accessibility
+
+- Renders a semantic `<table>` (via the `Table` primitive) with `<th>` headers and
+  `<td>` cells, so screen readers announce row/column relationships.
+- Sortable headers are real `<button>`s (the `SortableHeader` ghost button), reachable and
+  toggleable by keyboard.
+- Pagination controls are buttons that disable at the first/last page (`disabled` reflects
+  `getCanPreviousPage` / `getCanNextPage`), and the current page is announced as text.

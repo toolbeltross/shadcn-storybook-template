@@ -1,0 +1,33 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+
+import * as Stories from './Resizable.stories'
+
+<Meta of={Stories} />
+
+# Resizable
+
+Resizable, draggable split panes built on `react-resizable-panels`. Canonical shadcn/ui
+`Resizable`.
+
+> **Baseline note** — stock shadcn/ui, themed by the standard neutral tokens. Tagged `reference` — a newer shadcn primitive kept for completeness.
+
+**When to use** — adjustable layouts: sidebars, split editors, master/detail panes. Groups
+nest for grid-like splits.
+**When not to use** — for fixed layouts (use Flex/Grid utilities); for content that should not
+be user-resized.
+
+## Examples
+
+<Canvas of={Stories.Horizontal} />
+<Canvas of={Stories.Vertical} />
+<Canvas of={Stories.NestedPanels} />
+
+## Props
+
+<Controls />
+
+## Accessibility
+
+- The resize handle is keyboard-operable (focusable, arrow keys adjust the split) via
+  `react-resizable-panels`; `withHandle` adds a visible grip affordance.
+- Pass `direction="horizontal" | "vertical"` on the group; the handle re-orients automatically.
